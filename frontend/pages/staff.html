@@ -1,0 +1,61 @@
+
+<section class="page active" id="staff">
+
+    <div class="eyebrow">Medical Staff Portal</div>
+    <h1>Portal Medical Staff</h1>
+    <p class="sub">
+        Akses informasi medis pasien melalui sistem Medilink Rescue.
+    </p>
+
+    <!-- Informasi akses -->
+    <div class="card">
+        <div class="row">
+            <div>
+                <h2>Akses Informasi Medis</h2>
+                <p class="tiny muted">
+                    Masukkan Patient ID untuk mencari informasi medis pasien.
+                </p>
+            </div>
+            <span class="tag amber">Demo Mode</span>
+        </div>
+
+        <form id="staffAccessForm">
+
+            <div class="field">
+                <label for="staffPatientCode">Patient ID</label>
+                <input
+                    type="text"
+                    id="staffPatientCode"
+                    placeholder="Contoh: PT-DEMO-003"
+                    required
+                >
+            </div>
+
+            <div style="margin-top:15px">
+                <button type="submit" class="btn primary" id="staffAccessButton">
+                    Cari Data Pasien
+                </button>
+            </div>
+
+        </form>
+
+        <div id="staffResult" style="margin-top:17px"></div>
+    </div>
+
+    <!-- Informasi keamanan -->
+    <div class="card" style="margin-top:17px">
+        <h2>Keamanan Informasi</h2>
+
+        <p class="tiny muted">
+            Informasi medis disimpan dalam bentuk terenkripsi.
+            Backend melakukan proses dekripsi ketika data diminta.
+        </p>
+
+        <div class="actions">
+            <span class="tag green">AES-256-GCM</span>
+            <span class="tag green">RSA-OAEP</span>
+            <span class="tag">PostgreSQL</span>
+        </div>
+    </div>
+
+</section>

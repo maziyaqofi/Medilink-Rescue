@@ -1,0 +1,90 @@
+
+<div style="text-align:center;max-width:740px;margin:0 auto 20px">
+    <div class="eyebrow">Public Emergency Page</div>
+
+    <h1>Informasi Kontak Darurat</h1>
+    <p class="sub">
+        Halaman tujuan QR Code. Informasi medis pasien tidak ditampilkan secara publik.
+    </p>
+</div>
+
+<div class="card" style="max-width:740px;margin:auto">
+
+    <div class="row">
+        <div>
+            <span class="tag green">QR Berhasil Dipindai</span>
+
+            <h2 style="margin:10px 0 3px">Maziya Qofi</h2>
+            <span class="tiny muted">Patient ID: PT-008483</span>
+        </div>
+
+        <div class="profile-pic">♡</div>
+    </div>
+
+    <div class="notice" style="margin:17px 0">
+        Halaman publik hanya menampilkan informasi kontak darurat yang telah diizinkan pasien.
+    </div>
+
+    <div class="list-item">
+        <div>
+            <div class="label">Kontak darurat</div>
+            <div class="value">Dulkur N</div>
+        </div>
+
+        <div>
+            <div class="label">Nomor telepon</div>
+            <div class="value">0812 1234 4821</div>
+        </div>
+    </div>
+
+    <hr style="border:0;border-top:1px solid var(--line);margin:19px 0">
+
+    <h2>Otorisasi Emergency Contact</h2>
+
+    <p class="tiny muted">
+        Kontak darurat melakukan verifikasi melalui mekanisme khusus yang terdaftar.
+        Setelah berhasil, kontak dapat menerbitkan kode sementara untuk Medical Staff.
+    </p>
+
+    <div class="field">
+        <label>Nama kontak darurat</label>
+        <input value="Dulkur N" readonly>
+    </div>
+
+    <div class="field">
+        <label>Metode verifikasi</label>
+        <select>
+            <option>Tautan / token khusus</option>
+            <option>Mekanisme verifikasi terdaftar</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label>Kode verifikasi</label>
+        <input id="verifyInput" placeholder="Masukkan token verifikasi">
+    </div>
+
+    <button class="btn primary" onclick="verifyContact()">
+        Verifikasi kontak
+    </button>
+
+    <div id="contactResult" style="margin-top:12px"></div>
+
+    <div
+        id="contactIssue"
+        style="display:none;border-top:1px solid var(--line);margin-top:17px;padding-top:17px"
+    >
+        <h3>Terbitkan Emergency Access Code</h3>
+
+        <p class="tiny muted">
+            Kode ini hanya contoh untuk memperlihatkan alur prototype.
+        </p>
+
+        <div class="codebox" id="contactCode">••••••</div>
+
+        <button class="btn soft" onclick="issueContactCode()">
+            Terbitkan kode simulasi
+        </button>
+    </div>
+
+</div>

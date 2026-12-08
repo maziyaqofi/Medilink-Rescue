@@ -1,4 +1,7 @@
-from flask import Flask
+
+from pathlib import Path
+
+from flask import Flask, render_template
 from sqlalchemy import text
 
 from backend.config import Config
@@ -6,14 +9,25 @@ from backend.extensions import db
 from backend.models import Patient
 from backend.routes.patient_routes import patient_bp
 
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+FRONTEND_DIR = BASE_DIR / "frontend"
+
+
 def create_app():
-    app = Flask(__name__)
+    app = Flask(
+        __name__,
+        template_folder=str(FRONTEND_DIR),
+        static_folder=str(FRONTEND_DIR),
+        static_url_path=""
+    )
 
     app.config.from_object(Config)
 
     # Inisialisasi database
     db.init_app(app)
 
+    # Registrasi API pasien
     app.register_blueprint(patient_bp)
 
     # Membuat tabel database
@@ -22,10 +36,7 @@ def create_app():
 
     @app.route("/")
     def home():
-        return {
-            "application": "Medilink Rescue",
-            "status": "Backend is running"
-        }
+        return render_template("index.html")
 
     @app.route("/test-db")
     def test_db():

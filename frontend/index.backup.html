@@ -202,6 +202,70 @@
                                 </div>
                             </div>
                         </div>
+
+
+                        <div class="card" style="margin-top:17px">
+                            <div class="row">
+                                <h2>Perbarui informasi medis</h2>
+                                <span class="tag amber">Data terenkripsi</span>
+                            </div>
+
+                            <p class="tiny muted">
+                                Informasi medis akan dienkripsi sebelum disimpan ke database.
+                            </p>
+
+                            <form id="medicalForm">
+                                <div class="field">
+                                    <label for="medicalPatientCode">Patient ID</label>
+                                    <input
+                                        type="text"
+                                        id="medicalPatientCode"
+                                        value="PT-DEMO-002"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="field">
+                                    <label for="bloodType">Golongan darah</label>
+                                    <select id="bloodType" required>
+                                        <option value="">Pilih golongan darah</option>
+                                        <option value="A+">A+</option>
+                                        <option value="A-">A-</option>
+                                        <option value="B+">B+</option>
+                                        <option value="B-">B-</option>
+                                        <option value="AB+">AB+</option>
+                                        <option value="AB-">AB-</option>
+                                        <option value="O+">O+</option>
+                                        <option value="O-">O-</option>
+                                    </select>
+                                </div>
+
+                                <div class="field">
+                                    <label for="allergies">Alergi</label>
+                                    <input
+                                        type="text"
+                                        id="allergies"
+                                        placeholder="Contoh: Amoxicillin"
+                                    >
+                                </div>
+
+                                <div class="field">
+                                    <label for="medicalHistory">Riwayat penyakit</label>
+                                    <input
+                                        type="text"
+                                        id="medicalHistory"
+                                        placeholder="Contoh: Asthma"
+                                    >
+                                </div>
+
+                                <button type="submit" class="btn primary">
+                                    Simpan Data Medis
+                                </button>
+
+                                <div id="medicalFormResult" style="margin-top:13px"></div>
+                            </form>
+                        </div>
+
                     </div>
 
                     <div class="grid two" style="margin-top:17px">

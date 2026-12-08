@@ -34,7 +34,7 @@ function generateCode(){document.getElementById('codeOutput')
                 .getElementById('staffResult');
                 if(!id||!code){out.innerHTML='<div class="notice">Lengkapi Patient ID dan Emergency Access Code.</div>';
                     return}
-                    out.innerHTML='<div class="notice"><b>Validasi simulasi berhasil.</b><br>Contoh data pasien: Aditya Pratama • Golongan darah O+ • Alergi Amoxicillin.<br><small>Validasi keamanan dan dekripsi belum diimplementasikan.</small></div>'}
+                    out.innerHTML='<div class="notice"><b>Validasi simulasi berhasil.</b><br>Contoh data pasien: Maziya Qofi • Golongan darah O+ • Alergi Amoxicillin.<br><small>Validasi keamanan dan dekripsi belum diimplementasikan.</small></div>'}
                     
                     function verifyContact(){let t=document.getElementById('verifyInput').value.trim(),out=document.getElementById('contactResult');
                         

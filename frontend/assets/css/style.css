@@ -40,7 +40,12 @@ button{
     padding:25px 18px;
     display:flex;
     flex-direction:column;
-    gap:28px
+    gap:28px;
+
+    min-height: 100vh;
+    height: 100vh;
+    box-sizing: border-box;
+    align-self: stretch;
 }
 
 .brand{
@@ -444,6 +449,24 @@ h3{
 }.table tr:hover{
     background:#f5f8fc
 }
+
+/* Sidebar full height */
+.sidebar {
+    min-height: 100vh;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    align-self: stretch;
+    box-sizing: border-box;
+}
+
+/* Layout halaman */
+.app {
+    min-height: 100vh;
+    align-items: stretch;
+}
+
+
 
 @media(max-width:850px){
     .app{grid-template-columns:1fr}
