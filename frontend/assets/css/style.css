@@ -144,15 +144,6 @@ main{
     font-size:13px
 }
 
-.pill{
-    background:#fff5dc;
-    color:#8c5d00;
-    border-radius:99px;
-    padding:6px 11px;
-    font-size:11px;
-    font-weight:700
-}
-
 .avatar{
     width:35px;
     height:35px;
@@ -466,6 +457,231 @@ h3{
     align-items: stretch;
 }
 
+/* MEDILINK RESCUE - LOGIN PAGE */
+
+/* Menyembunyikan sidebar dan header ketika login */
+.app.login-mode {
+    display: block;
+    min-height: 100vh;
+    background: var(--bg);
+}
+
+.app.login-mode #sidebar-container,
+.app.login-mode #header-container {
+    display: none;
+}
+
+.app.login-mode main {
+    min-height: 100vh;
+}
+
+.app.login-mode .content {
+    max-width: none;
+    min-height: 100vh;
+    padding: 24px;
+    display: grid;
+    place-items: center;
+}
+
+/* Login page layout */
+.login-page {
+    width: 100%;
+    min-height: calc(100vh - 48px);
+    display: grid;
+    place-items: center;
+}
+
+/* Login card */
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 38px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 15px 45px #19375a12;
+}
+
+/* Brand */
+.login-brand {
+    text-align: center;
+    margin-bottom: 34px;
+}
+
+.login-brand h1 {
+    font-size: 27px;
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.login-brand h1 span {
+    color: var(--blue);
+}
+
+.login-brand p {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 0;
+}
+
+/* Login heading */
+.login-heading {
+    margin-bottom: 25px;
+}
+
+.login-heading h2 {
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.login-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Form fields */
+.login-card .form-group {
+    display: grid;
+    gap: 7px;
+    margin-bottom: 18px;
+}
+
+.login-card .form-group label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #486078;
+}
+
+.login-card .form-group input {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #d7e0e9;
+    border-radius: 10px;
+    background: white;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-card .form-group input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px #2463a615;
+}
+
+/* Sign in button */
+#login-button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 10px;
+    background: var(--blue);
+    color: white;
+    font-weight: 700;
+    transition: background 0.2s;
+}
+
+#login-button:hover {
+    background: var(--navy);
+}
+
+/* Error message */
+.login-error {
+    display: none;
+    padding: 10px 12px;
+    margin-bottom: 13px;
+    border: 1px solid #f2caca;
+    border-radius: 9px;
+    background: #fff1f1;
+    color: #b42318;
+    font-size: 12px;
+}
+
+.login-error:not(:empty) {
+    display: block;
+}
+
+/* Footer */
+.login-footer {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+}
+
+.login-footer p {
+    color: #486078;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.login-footer span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* Responsive */
+@media (max-width: 540px) {
+    .app.login-mode .content {
+        padding: 16px;
+    }
+
+    .login-page {
+        min-height: calc(100vh - 32px);
+    }
+
+    .login-card {
+        padding: 27px 22px;
+    }
+}
+
+
+
+/* =========================================
+   HEADER ACCOUNT & LOGOUT
+   ========================================= */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.btn-logout {
+    background: #fff1f1;
+    color: #b42318;
+    border: 1px solid #f2d0d0;
+    padding: 8px 13px;
+}
+
+.btn-logout:hover {
+    background: #ffe3e3;
+}
+
+@media (max-width: 540px) {
+    .header-actions {
+        gap: 8px;
+    }
+
+    .user-info span {
+        display: none;
+    }
+
+    .btn-logout {
+        padding: 7px 10px;
+    }
+}
 
 
 @media(max-width:850px){

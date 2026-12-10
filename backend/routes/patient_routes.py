@@ -7,11 +7,14 @@ from backend.extensions import db
 from backend.models import Patient
 from backend.crypto.hybrid_encryption import HybridEncryption
 
+# Mengimpor decorator untuk membatasi akses endpoint
+from backend.routes.auth_routes import login_required
 
 patient_bp = Blueprint("patients", __name__, url_prefix="/api/patients")
 
 
 @patient_bp.route("", methods=["POST"])
+@login_required
 def create_patient():
     data = request.get_json()
 
@@ -57,6 +60,7 @@ def create_patient():
 
 
 @patient_bp.route("/<patient_code>", methods=["GET"])
+@login_required
 def get_patient(patient_code):
     patient = Patient.query.filter_by(
         patient_code=patient_code

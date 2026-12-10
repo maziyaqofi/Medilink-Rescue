@@ -1,7 +1,7 @@
 
 from pathlib import Path
 
-from flask import Flask, render_template
+from flask import Flask, app, render_template
 from sqlalchemy import text
 
 from backend.config import Config
@@ -9,6 +9,7 @@ from backend.extensions import db
 from backend.models import Patient
 from backend.routes.patient_routes import patient_bp
 
+from backend.routes.auth_routes import auth_bp
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = BASE_DIR / "frontend"
@@ -29,6 +30,7 @@ def create_app():
 
     # Registrasi API pasien
     app.register_blueprint(patient_bp)
+    app.register_blueprint(auth_bp)
 
     # Membuat tabel database
     with app.app_context():
@@ -61,4 +63,5 @@ def create_app():
 
 if __name__ == "__main__":
     app = create_app()
-    app.run(debug=True)
+
+    app.run(debug=True, port=5001)

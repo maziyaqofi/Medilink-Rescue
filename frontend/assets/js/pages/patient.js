@@ -51,6 +51,7 @@ if (medicalForm) {
         try {
             const response = await fetch("/api/patients", {
                 method: "POST",
+                credentials: "same-origin",
                 headers: {
                     "Content-Type": "application/json"
                 },
@@ -71,23 +72,16 @@ if (medicalForm) {
                 );
             }
 
-            result.innerHTML = `
-                <div class="notice">
-                    <b>Data pasien berhasil disimpan!</b><br>
-                    Patient ID: ${patientCode}<br>
-                    Enkripsi: AES-256-GCM + RSA-OAEP
-                </div>
-            `;
+            // Menampilkan hasil tanpa memasukkan input pengguna sebagai HTML
+            result.textContent =
+                `Data pasien berhasil disimpan! Patient ID: ${patientCode}. ` +
+                `Enkripsi: AES-256-GCM + RSA-OAEP`;
 
             medicalForm.reset();
 
         } catch (error) {
-            result.innerHTML = `
-                <div class="notice">
-                    <b>Penyimpanan gagal.</b><br>
-                    ${error.message}
-                </div>
-            `;
+            // Menampilkan pesan error sebagai teks biasa
+            result.textContent = `Penyimpanan gagal. ${error.message}`;
 
             console.error("Patient registration error:", error);
 
