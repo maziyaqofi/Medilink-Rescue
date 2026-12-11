@@ -1,13 +1,9 @@
-
-/*
- * MEDILINK RESCUE
- * Main Application & Authentication Controller
- */
-
-// Daftar halaman aplikasi
+// Daftar halaman aplikasi.
 const pageNames = {
     home: "Dashboard",
-    patient: "Pengelolaan Pasien",
+    patient: "Daftar Pasien",
+    "patient-create": "Pendaftaran Pasien",
+    "patient-detail": "Detail Pasien",
     staff: "Portal Medical Staff",
     emergency: "Emergency Page"
 };
@@ -25,6 +21,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         // Mengatur navigasi sidebar
         document.querySelectorAll(".nav button").forEach(button => {
             button.addEventListener("click", () => {
+                console.log("Sidebar clicked:", button.dataset.page);
+
                 navigateTo(button.dataset.page);
             });
         });
@@ -204,9 +202,7 @@ async function logoutStaff() {
 }
 
 
-/*
- * Mengatur navigasi halaman
- */
+// Mengatur navigasi halaman
 function navigateTo(pageName) {
 
     // Mencegah pengguna membuka halaman login melalui navigasi biasa
@@ -249,10 +245,9 @@ async function loadPage(pageName) {
 
     // Memperbarui navigasi aktif
     document.querySelectorAll(".nav button").forEach(button => {
-        button.classList.toggle(
-            "active",
-            button.dataset.page === pageName
-        );
+        const isActive = button.dataset.page === pageName;
+
+        button.classList.toggle("active", isActive);
     });
 
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -263,8 +258,11 @@ async function loadPage(pageName) {
  * Memuat JavaScript sesuai halaman
  */
 async function loadPageScript(pageName) {
+    // Daftar JavaScript khusus setiap halaman.
     const scripts = {
         patient: "pages/patient.js",
+        "patient-create": "pages/patient-create.js",
+        "patient-detail": "pages/patient-detail.js",
         staff: "pages/staff.js",
         emergency: "pages/emergency.js",
         login: "pages/login.js"

@@ -1,93 +1,115 @@
+(() => {
+    // Elemen halaman daftar pasien.
+    const patientTableBody = document.getElementById("patientTableBody");
+    const patientSearch = document.getElementById("patientSearch");
+    const totalPatients = document.getElementById("totalPatients");
+    const patientListMessage = document.getElementById("patientListMessage");
 
-const medicalForm = document.getElementById("medicalForm");
+    let patients = [];
 
-if (medicalForm) {
-    medicalForm.addEventListener("submit", async function (event) {
-        event.preventDefault();
-
-        const patientCode = document
-            .getElementById("medicalPatientCode").value.trim();
-
-        const patientName = document
-            .getElementById("patientName").value.trim();
-
-        const birthDate = document
-            .getElementById("birthDate").value;
-
-        const emergencyPhone = document
-            .getElementById("emergencyPhone").value.trim();
-
-        const bloodType = document
-            .getElementById("bloodType").value;
-
-        const allergies = document
-            .getElementById("allergies").value.trim();
-
-        const medicalHistory = document
-            .getElementById("medicalHistory").value.trim();
-
-        const result = document.getElementById("medicalFormResult");
-        const submitButton = medicalForm.querySelector(
-            'button[type="submit"]'
-        );
-
-        const payload = {
-            patient_code: patientCode,
-            medical_data: {
-                patient_code: patientCode,
-                patient_name: patientName,
-                birth_date: birthDate,
-                emergency_phone: emergencyPhone,
-                blood_type: bloodType,
-                allergies: allergies,
-                medical_history: medicalHistory
-            }
-        };
-
-        submitButton.disabled = true;
-        submitButton.textContent = "Menyimpan...";
-        result.textContent = "Mengirim data ke server...";
-
+    // Mengambil data pasien dari backend.
+    async function loadPatients() {
         try {
             const response = await fetch("/api/patients", {
-                method: "POST",
-                credentials: "same-origin",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(payload)
+                method: "GET",
+                credentials: "same-origin"
             });
 
             const data = await response.json();
 
             if (!response.ok) {
-                if (response.status === 409) {
-                    throw new Error(
-                        "Patient ID sudah terdaftar. Gunakan ID lain."
-                    );
-                }
-
                 throw new Error(
-                    data.error || "Gagal menyimpan data pasien."
+                    data.error || "Gagal mengambil data pasien."
                 );
             }
 
-            // Menampilkan hasil tanpa memasukkan input pengguna sebagai HTML
-            result.textContent =
-                `Data pasien berhasil disimpan! Patient ID: ${patientCode}. ` +
-                `Enkripsi: AES-256-GCM + RSA-OAEP`;
+            patients = data.patients || [];
 
-            medicalForm.reset();
+            // Memperbarui total pasien.
+            totalPatients.textContent = data.total;
+
+            // Menampilkan daftar pasien.
+            renderPatients(patients);
 
         } catch (error) {
-            // Menampilkan pesan error sebagai teks biasa
-            result.textContent = `Penyimpanan gagal. ${error.message}`;
+            patientTableBody.innerHTML = `
+                <tr>
+                    <td colspan="5">Gagal memuat data pasien.</td>
+                </tr>
+            `;
 
-            console.error("Patient registration error:", error);
+            totalPatients.textContent = "0";
+            patientListMessage.textContent = error.message;
 
-        } finally {
-            submitButton.disabled = false;
-            submitButton.textContent = "Simpan Data Pasien";
+            console.error("Patient list error:", error);
         }
-    });
-}
+    }
+
+    // Menampilkan data pasien ke tabel.
+    function renderPatients(patientData) {
+        if (patientData.length === 0) {
+            patientTableBody.innerHTML = `
+                <tr>
+                    <td colspan="5">Pasien tidak ditemukan.</td>
+                </tr>
+            `;
+
+            patientListMessage.textContent = "Tidak ada data pasien.";
+            return;
+        }
+
+        patientTableBody.innerHTML = "";
+
+        patientData.forEach(patient => {
+            const row = document.createElement("tr");
+
+            const values = [
+                patient.patient_code,
+                patient.patient_name,
+                patient.blood_type,
+                patient.created_at
+                    ? new Date(patient.created_at).toLocaleDateString("id-ID")
+                    : "-",
+                "Terdaftar"
+            ];
+
+            values.forEach((value, index) => {
+                const cell = document.createElement("td");
+
+                if (index === 4) {
+                    const status = document.createElement("span");
+                    status.className = "tag green";
+                    status.textContent = value;
+                    cell.appendChild(status);
+                } else {
+                    cell.textContent = value;
+                }
+
+                row.appendChild(cell);
+            });
+
+            patientTableBody.appendChild(row);
+        });
+
+        patientListMessage.textContent =
+            `Menampilkan ${patientData.length} pasien.`;
+    }
+
+    // Pencarian berdasarkan Patient ID atau nama.
+    if (patientSearch) {
+        patientSearch.addEventListener("input", function () {
+            const keyword = this.value.toLowerCase().trim();
+
+            const filteredPatients = patients.filter(patient =>
+                patient.patient_code.toLowerCase().includes(keyword) ||
+                patient.patient_name.toLowerCase().includes(keyword)
+            );
+
+            renderPatients(filteredPatients);
+        });
+    }
+
+    // Memuat ulang data setiap kali halaman dibuka.
+    loadPatients();
+
+})();

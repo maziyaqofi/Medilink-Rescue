@@ -2,26 +2,27 @@
 <section class="page active" id="patient">
 
     <div class="eyebrow">Hospital Management</div>
-    <h1>Pengelolaan Pasien</h1>
+    <h1>Daftar Pasien</h1>
     <p class="sub">
-        Kelola identitas dan informasi medis pasien melalui sistem Medilink Rescue.
+        Kelola dan pantau pasien yang terdaftar di Medilink Rescue.
     </p>
 
     <!-- Ringkasan -->
     <div class="grid three">
+
         <div class="card stat">
             <div class="stat-icon">♡</div>
             <div>
-                <strong>Data Pasien</strong>
-                <small>Pengelolaan identitas</small>
+                <strong id="totalPatients">0</strong>
+                <small>Total Pasien</small>
             </div>
         </div>
 
         <div class="card stat">
             <div class="stat-icon">▤</div>
             <div>
-                <strong>Data Medis</strong>
-                <small>Informasi kesehatan</small>
+                <strong>Encrypted</strong>
+                <small>Perlindungan Data Medis</small>
             </div>
         </div>
 
@@ -29,172 +30,69 @@
             <div class="stat-icon">▦</div>
             <div>
                 <strong>QR Code</strong>
-                <small>Identitas darurat</small>
+                <small>Emergency Identification</small>
             </div>
         </div>
+
     </div>
 
     <!-- Daftar Pasien -->
     <div class="card" style="margin-top:17px">
-        <div class="row">
-            <div>
-                <h2>Daftar Pasien</h2>
-                <p class="tiny muted">
-                    Contoh daftar pasien yang dikelola rumah sakit.
-                </p>
-            </div>
-            <span class="tag green">Data Demo</span>
-        </div>
-
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>Patient ID</th>
-                    <th>Nama Pasien</th>
-                    <th>Golongan Darah</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                <tr>
-                    <td>PT-DEMO-001</td>
-                    <td>Aditya Pratama</td>
-                    <td>O+</td>
-                    <td><span class="tag green">Terdaftar</span></td>
-                </tr>
-
-                <tr>
-                    <td>PT-DEMO-002</td>
-                    <td>Nadia Putri</td>
-                    <td>B+</td>
-                    <td><span class="tag green">Terdaftar</span></td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
-    <!-- Form Pendaftaran -->
-    <div class="card" style="margin-top:17px">
 
         <div class="row">
             <div>
-                <h2>Pendaftaran Pasien Baru</h2>
+                <h2>Data Pasien</h2>
                 <p class="tiny muted">
-                    Masukkan identitas dan informasi medis pasien.
+                    Daftar pasien yang tersimpan dalam database rumah sakit.
                 </p>
             </div>
 
-            <span class="tag amber">Formulir Demo</span>
+            <button
+                class="btn primary"
+                data-navigate="patient-create">
+                + Tambah Pasien
+            </button>
         </div>
 
-        <form id="medicalForm">
-
-            <h3 style="margin:15px 0">Informasi Identitas</h3>
-
-            <div class="grid two">
-                <div class="field">
-                    <label for="medicalPatientCode">Patient ID</label>
-                    <input
-                        type="text"
-                        id="medicalPatientCode"
-                        placeholder="Contoh: PT-DEMO-003"
-                        required
-                    >
-                </div>
-
-                <div class="field">
-                    <label for="patientName">Nama Lengkap</label>
-                    <input
-                        type="text"
-                        id="patientName"
-                        placeholder="Masukkan nama pasien"
-                        required
-                    >
-                </div>
-
-                <div class="field">
-                    <label for="birthDate">Tanggal Lahir</label>
-                    <input
-                        type="date"
-                        id="birthDate"
-                        required
-                    >
-                </div>
-
-                <div class="field">
-                    <label for="emergencyPhone">Nomor Kontak Darurat</label>
-                    <input
-                        type="tel"
-                        id="emergencyPhone"
-                        placeholder="Contoh: 081234567890"
-                    >
-                </div>
-            </div>
-
-            <h3 style="margin:20px 0 15px">Informasi Medis</h3>
-
-            <div class="grid two">
-                <div class="field">
-                    <label for="bloodType">Golongan Darah</label>
-                    <select id="bloodType" required>
-                        <option value="">Pilih golongan darah</option>
-                        <option value="A+">A+</option>
-                        <option value="A-">A-</option>
-                        <option value="B+">B+</option>
-                        <option value="B-">B-</option>
-                        <option value="AB+">AB+</option>
-                        <option value="AB-">AB-</option>
-                        <option value="O+">O+</option>
-                        <option value="O-">O-</option>
-                    </select>
-                </div>
-
-                <div class="field">
-                    <label for="allergies">Alergi Obat</label>
-                    <input
-                        type="text"
-                        id="allergies"
-                        placeholder="Contoh: Amoxicillin"
-                    >
-                </div>
-
-                <div class="field" style="grid-column:1/-1">
-                    <label for="medicalHistory">Riwayat Penyakit</label>
-                    <textarea
-                        id="medicalHistory"
-                        rows="3"
-                        placeholder="Masukkan riwayat penyakit pasien"
-                    ></textarea>
-                </div>
-            </div>
-
-            <div style="margin-top:15px">
-                <button type="submit" class="btn primary">
-                    Simpan Data Pasien
-                </button>
-            </div>
-
-            <div id="medicalFormResult" style="margin-top:13px"></div>
-
-        </form>
-    </div>
-
-    <!-- Informasi Keamanan -->
-    <div class="card" style="margin-top:17px">
-        <h2>Perlindungan Data Medis</h2>
-
-        <p class="tiny muted">
-            Informasi medis akan dienkripsi sebelum disimpan
-            ke dalam database menggunakan AES-256-GCM.
-            Kunci enkripsi AES dilindungi menggunakan RSA-OAEP.
-        </p>
-
-        <div class="actions">
-            <span class="tag green">AES-256-GCM</span>
-            <span class="tag green">RSA-OAEP</span>
-            <span class="tag">PostgreSQL</span>
+        <!-- Pencarian -->
+        <div class="field" style="margin:20px 0">
+            <input
+                type="search"
+                id="patientSearch"
+                placeholder="Cari berdasarkan Patient ID atau nama pasien..."
+            >
         </div>
+
+        <!-- Tabel -->
+        <div style="overflow-x:auto">
+            <table class="table">
+
+                <thead>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Nama Pasien</th>
+                        <th>Golongan Darah</th>
+                        <th>Tanggal Pendaftaran</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="patientTableBody">
+                    <tr>
+                        <td colspan="5">
+                            Memuat data pasien...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+        <div id="patientListMessage"
+             class="tiny muted"
+             style="margin-top:12px">
+        </div>
+
     </div>
 
 </section>

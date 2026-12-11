@@ -19,3 +19,8 @@ class Config:
     # False untuk pengembangan lokal menggunakan HTTP.
     # Aktifkan True ketika aplikasi sudah menggunakan HTTPS.
     SESSION_COOKIE_SECURE = False
+
+    # Hospital Information
+    # Konfigurasi tetap untuk MVP Medilink Rescue.
+    HOSPITAL_NAME = "Rumah Sakit A"
+    HOSPITAL_PHONE = "(024) 0000-0000"
