@@ -1,15 +1,13 @@
-
 from pathlib import Path
 
-from flask import Flask, app, render_template
+from flask import Flask, render_template
 from sqlalchemy import text
+from flask_wtf.csrf import generate_csrf, CSRFError
 
 from backend.config import Config
-from backend.extensions import db
-from backend.models import Patient
-from backend.routes.patient_routes import patient_bp
-
-from backend.routes.auth_routes import auth_bp
+from backend.extensions import db, csrf, limiter
+from backend.routes.patient_auth_routes import patient_auth_bp
+from backend.routes.patient_profile_routes import patient_profile_bp
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = BASE_DIR / "frontend"
@@ -25,21 +23,43 @@ def create_app():
 
     app.config.from_object(Config)
 
-    # Inisialisasi database
+    # Initialize extensions
     db.init_app(app)
+    csrf.init_app(app)
+    limiter.init_app(app)
 
-    # Registrasi API pasien
-    app.register_blueprint(patient_bp)
-    app.register_blueprint(auth_bp)
+    # CSRF error handler
+    @app.errorhandler(CSRFError)
+    def handle_csrf_error(error):
+        return {
+            "success": False,
+            "error": "CSRF validation failed",
+            "message": error.description
+        }, 400
 
-    # Membuat tabel database
-    with app.app_context():
-        db.create_all()
+    # Register API blueprints
+    app.register_blueprint(patient_auth_bp)
+    app.register_blueprint(patient_profile_bp)
 
+    # Public authentication pages
     @app.route("/")
-    def home():
+    @app.route("/login")
+    @app.route("/register")
+    def authentication_pages():
         return render_template("index.html")
 
+    # Patient portal pages
+    @app.route("/dashboard")
+    @app.route("/personal-information")
+    @app.route("/medical-information")
+    @app.route("/emergency-contacts")
+    @app.route("/privacy-consent")
+    @app.route("/my-qr")
+    @app.route("/account-settings")
+    def patient_pages():
+        return render_template("index.html")
+
+    # Database connection test
     @app.route("/test-db")
     def test_db():
         try:
@@ -51,17 +71,26 @@ def create_app():
                 "status": "Connection successful"
             }
 
-        except Exception as error:
+        except Exception:
+            app.logger.exception("Database connection failed")
+
             return {
                 "database": "PostgreSQL",
-                "status": "Connection failed",
-                "error": str(error)
+                "status": "Connection failed"
             }, 500
+
+    # CSRF token endpoint
+    @app.route("/api/csrf-token", methods=["GET"])
+    def get_csrf_token():
+        return {
+            "csrf_token": generate_csrf()
+        }, 200, {
+            "Cache-Control": "no-store"
+        }
 
     return app
 
 
 if __name__ == "__main__":
     app = create_app()
-
     app.run(debug=True, port=5001)

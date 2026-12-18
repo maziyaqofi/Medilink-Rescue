@@ -1,26 +1,30 @@
-
 import os
+from datetime import timedelta
+
 from dotenv import load_dotenv
 
 load_dotenv()
-
 
 class Config:
     # Database
     SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
-    # Flask Session
+    # Flask security
     SECRET_KEY = os.getenv("SECRET_KEY")
 
+    # Session cookie
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
 
-    # False untuk pengembangan lokal menggunakan HTTP.
-    # Aktifkan True ketika aplikasi sudah menggunakan HTTPS.
-    SESSION_COOKIE_SECURE = False
+    SESSION_COOKIE_SECURE = (
+        os.getenv("SESSION_COOKIE_SECURE", "False").lower() == "true"
+    )
 
-    # Hospital Information
-    # Konfigurasi tetap untuk MVP Medilink Rescue.
-    HOSPITAL_NAME = "Rumah Sakit A"
-    HOSPITAL_PHONE = "(024) 0000-0000"
+    # Session expiration
+    PERMANENT_SESSION_LIFETIME = timedelta(minutes=30)
+
+    # CSRF Protection
+    WTF_CSRF_ENABLED = True
+    WTF_CSRF_TIME_LIMIT = 3600
+    WTF_CSRF_HEADERS = ["X-CSRFToken", "X-CSRF-Token"]

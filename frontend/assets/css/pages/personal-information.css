@@ -1,0 +1,218 @@
+/* 1. PAGE HEADER */
+
+#personal-information .section-head {
+    margin-bottom: 24px;
+}
+
+#personal-information .section-head h2 {
+    margin-bottom: 6px;
+    font-size: 21px;
+    font-weight: 750;
+    color: var(--navy);
+}
+
+#personal-information .section-head p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+
+/* 2. FORM LAYOUT */
+
+#personal-information-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#personal-information-form .card {
+    padding: 25px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
+}
+
+#personal-information-form .card h3 {
+    margin-bottom: 6px;
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 750;
+}
+
+#personal-information-form .card > p {
+    margin-bottom: 23px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* 3. FORM GRID */
+
+#personal-information-form .grid.two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+}
+
+
+/* 4. FORM GROUP */
+
+#personal-information-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+#personal-information-form .form-group label {
+    color: #40566d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* 5. INPUT, SELECT, TEXTAREA */
+
+#personal-information-form input,
+#personal-information-form select,
+#personal-information-form textarea {
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 13px;
+
+    border: 1px solid #dce4ec;
+    border-radius: 9px;
+
+    background: #ffffff;
+    color: var(--ink);
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+#personal-information-form input::placeholder,
+#personal-information-form textarea::placeholder {
+    color: #9aa8b6;
+}
+
+#personal-information-form input:hover,
+#personal-information-form select:hover,
+#personal-information-form textarea:hover {
+    border-color: #b8c9da;
+}
+
+#personal-information-form input:focus,
+#personal-information-form select:focus,
+#personal-information-form textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px #2463a615;
+}
+
+#personal-information-form textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+
+/* 6. PROFILE MESSAGE */
+
+#profile-message {
+    padding: 0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+#profile-message:not(:empty) {
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #ffffff;
+}
+
+
+/* 7. SAVE BUTTON */
+
+#personal-information-form .actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 2px;
+}
+
+#save-profile-button {
+    min-width: 145px;
+    min-height: 43px;
+    padding: 11px 20px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: var(--blue);
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+#save-profile-button:hover {
+    background: var(--navy);
+    transform: translateY(-1px);
+}
+
+#save-profile-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* 8. RESPONSIVE TABLET */
+
+@media (max-width: 850px) {
+    #personal-information-form .card {
+        padding: 21px;
+    }
+
+    #personal-information-form .grid.two {
+        gap: 18px;
+    }
+}
+
+
+/* 9. RESPONSIVE MOBILE */
+
+@media (max-width: 600px) {
+    #personal-information .section-head h2 {
+        font-size: 19px;
+    }
+
+    #personal-information-form .card {
+        padding: 18px;
+    }
+
+    #personal-information-form .grid.two {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    #personal-information-form .actions {
+        justify-content: stretch;
+    }
+
+    #save-profile-button {
+        width: 100%;
+    }
+}

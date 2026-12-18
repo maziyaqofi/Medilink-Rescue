@@ -27,12 +27,14 @@ cookies.txt
 
 # Local database files
 *.db
+*.sql
 *.sqlite
 *.sqlite3
+*.dump
 
 # Editor and IDE
 .vscode/
 .idea/
 
-# Operating system
-.DS_Store
+# Test QR codes
+qr_test.png

@@ -1,0 +1,93 @@
+/* =========================================
+   MEDILINK RESCUE - HEADER
+   ========================================= */
+
+/* Header Layout */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    height: 72px;
+    padding: 0 32px;
+
+    border-bottom: 1px solid var(--line);
+    background: #ffffff;
+}
+
+/* Breadcrumb */
+.crumb {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* User Avatar */
+.avatar {
+    display: grid;
+    place-items: center;
+
+    width: 35px;
+    height: 35px;
+
+    border-radius: 50%;
+    background: #e8f1fb;
+    color: var(--blue);
+
+    font-weight: 700;
+}
+
+/* Header Actions */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* User Information */
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+/* Logout Button */
+.btn-logout {
+    padding: 8px 13px;
+
+    border: 1px solid #f2d0d0;
+    background: #fff1f1;
+    color: #b42318;
+}
+
+.btn-logout:hover {
+    background: #ffe3e3;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+    .topbar {
+        padding: 0 17px;
+    }
+}
+
+@media (max-width: 540px) {
+    .topbar {
+        height: 60px;
+    }
+
+    .header-actions {
+        gap: 8px;
+    }
+
+    .user-info span {
+        display: none;
+    }
+
+    .btn-logout {
+        padding: 7px 10px;
+    }
+}

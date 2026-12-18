@@ -1,0 +1,236 @@
+/* ========================================
+   MEDICAL INFORMATION PAGE
+======================================== */
+
+#medical-information {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+#medical-information .page-intro {
+    margin-bottom: 28px;
+}
+
+#medical-information .page-intro h2 {
+    margin-bottom: 8px;
+}
+
+#medical-information .page-intro p {
+    color: var(--text-secondary, #64748b);
+    font-size: 14px;
+}
+
+/* ========================================
+   MEDICAL CARDS
+======================================== */
+
+#medical-information .medical-card {
+    margin-bottom: 20px;
+    padding: 24px;
+    border-radius: 14px;
+}
+
+#medical-information .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+#medical-information .card-header h3 {
+    margin: 0 0 7px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-primary, #1e293b);
+}
+
+#medical-information .card-header p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-secondary, #64748b);
+}
+
+#medical-information .medical-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #eff6ff;
+    color: #397889;
+    font-size: 22px;
+}
+
+/* ========================================
+   EMPTY STATE
+======================================== */
+
+#medical-information .medical-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#medical-information .medical-empty {
+    padding: 22px 16px;
+    text-align: center;
+    border: 1px dashed #dbe3ec;
+    border-radius: 10px;
+    color: #94a3b8;
+    font-size: 13px;
+    background: #fafcff;
+}
+
+/* ========================================
+   ADD ITEM BUTTON
+======================================== */
+
+#medical-information .btn-add-item {
+    margin-top: 16px;
+    padding: 9px 14px;
+    border: 1px solid #397889;
+    border-radius: 8px;
+    background: transparent;
+    color: #397889;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#medical-information .btn-add-item:hover {
+    background: #eff7f9;
+}
+
+/* ========================================
+   FORM ELEMENTS
+======================================== */
+
+#medical-information .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+#medical-information .form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+#medical-information textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 13px 15px;
+    border: 1px solid #dbe3ec;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s ease;
+    box-sizing: border-box;
+}
+
+#medical-information textarea:focus {
+    border-color: #397889;
+    box-shadow: 0 0 0 3px rgba(57, 120, 137, 0.1);
+}
+
+#medical-information textarea::placeholder {
+    color: #a0acba;
+}
+
+/* ========================================
+   PRIVACY NOTICE
+======================================== */
+
+#medical-information .medical-privacy-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 24px;
+    padding: 18px 20px;
+    border: 1px solid #d9e9ed;
+    border-radius: 12px;
+    background: #f3f9fa;
+}
+
+#medical-information .privacy-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+#medical-information .medical-privacy-notice h4 {
+    margin: 0 0 6px;
+    color: #285d6a;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#medical-information .medical-privacy-notice p {
+    margin: 0;
+    color: #58747c;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* ========================================
+   SAVE ACTION
+======================================== */
+
+#medical-information .form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+#medical-information .form-message {
+    font-size: 13px;
+    color: #64748b;
+}
+
+#medical-information .btn-primary {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 9px;
+    background: #397889;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#medical-information .btn-primary:hover {
+    background: #2e6574;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+    #medical-information .medical-card {
+        padding: 18px;
+    }
+
+    #medical-information .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #medical-information .btn-primary {
+        width: 100%;
+    }
+}

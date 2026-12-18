@@ -1,0 +1,119 @@
+/* =========================================
+   MEDILINK RESCUE - SIDEBAR
+   ========================================= */
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    align-self: stretch;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    padding: 25px 18px;
+
+    background: #102f50;
+    color: #ffffff;
+}
+
+/* Brand */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 8px;
+}
+
+.logo {
+    display: grid;
+    place-items: center;
+
+    width: 39px;
+    height: 39px;
+
+    border-radius: 13px;
+    background: #ffffff;
+    color: var(--blue);
+
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.brand strong {
+    display: block;
+    font-size: 17px;
+}
+
+.brand small {
+    color: #b9cce0;
+    font-size: 11px;
+}
+
+/* Navigation Label */
+.nav-label {
+    margin-bottom: 7px;
+    padding: 0 12px;
+
+    color: #9db4cc;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* Navigation */
+.nav {
+    display: grid;
+    gap: 5px;
+}
+
+.nav button {
+    padding: 11px 12px;
+
+    border: 0;
+    border-radius: 11px;
+    background: transparent;
+
+    color: #d7e5f3;
+    text-align: left;
+}
+
+.nav button:hover,
+.nav button.active {
+    background: #21486e;
+    color: #ffffff;
+}
+
+.nav button span {
+    display: inline-block;
+    width: 25px;
+}
+
+/* Sidebar Note */
+.side-note {
+    margin-top: auto;
+    padding: 14px;
+
+    border: 1px solid #365675;
+    border-radius: 14px;
+    background: #173a5d;
+
+    color: #d9e8f6;
+    font-size: 12px;
+}
+
+.side-note b {
+    display: block;
+    color: #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+    .sidebar {
+        display: none;
+    }
+}

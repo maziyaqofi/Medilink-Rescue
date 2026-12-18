@@ -1,0 +1,65 @@
+/* =========================================
+   MEDILINK RESCUE - DASHBOARD
+   ========================================= */
+
+/* 1. Welcome Banner */
+.hero {
+    display: grid;
+    grid-template-columns: 1.5fr 0.7fr;
+    align-items: center;
+    gap: 18px;
+
+    padding: 30px;
+    border-radius: 21px;
+
+    background: linear-gradient(120deg, #12385e, #2467a5);
+    color: #ffffff;
+}
+
+/* Hero Heading */
+.hero h1 {
+    color: #ffffff;
+    font-size: 31px;
+}
+
+/* Hero Description */
+.hero p {
+    max-width: 580px;
+    color: #d9e9f8;
+}
+
+/* Hero Illustration */
+.hero-art {
+    display: grid;
+    place-items: center;
+    justify-self: center;
+
+    width: 145px;
+    height: 145px;
+
+    border-radius: 50%;
+    background: #ffffff20;
+
+    font-size: 65px;
+}
+
+/* 2. Responsive */
+@media (max-width: 850px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-art {
+        display: none;
+    }
+}
+
+@media (max-width: 540px) {
+    .hero {
+        padding: 22px;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+}

@@ -1,152 +1,423 @@
-// Daftar halaman aplikasi.
-const pageNames = {
-    home: "Dashboard",
-    patient: "Daftar Pasien",
-    "patient-create": "Pendaftaran Pasien",
-    "patient-detail": "Detail Pasien",
-    staff: "Portal Medical Staff",
-    emergency: "Emergency Page"
+const routes = {
+    "/dashboard": {
+        title: "Dashboard",
+        file: "home",
+        css: "dashboard"
+    },
+
+    "/personal-information": {
+        title: "Personal Information",
+        file: "personal-information",
+        css: "personal-information"
+    },
+
+    "/medical-information": {
+        title: "Medical Information",
+        file: "medical-information",
+        css: "medical-information"
+    },
+
+    "/emergency-contacts": {
+        title: "Emergency Contacts",
+        file: "emergency-contacts",
+        css: "emergency-contacts"
+    },
+
+    "/privacy-consent": {
+        title: "Privacy & Consent",
+        file: "privacy-consent",
+        css: "privacy-consent"
+    },
+
+    "/my-qr": {
+        title: "My QR Code",
+        file: "my-qr",
+        css: "my-qr"
+    },
+
+    "/account-settings": {
+        title: "Account Settings",
+        file: "account-settings",
+        css: "account-settings"
+    }
 };
 
-// Menjalankan aplikasi setelah DOM selesai dimuat
-document.addEventListener("DOMContentLoaded", async () => {
+const authRoutes = ["/", "/login", "/register"];
+
+// Application state
+let currentPatient = null;
+let isNavigating = false;
+let loadedComponents = false;
+let currentPage = null;
+
+// 2. APPLICATION INITIALIZATION
+document.addEventListener("DOMContentLoaded", initializeApp);
+
+function normalizePath(path) {
+    if (path.length > 1 && path.endsWith("/")) {
+        return path.slice(0, -1);
+    }
+
+    return path;
+}
+
+async function initializeApp() {
+    const app = document.querySelector(".app");
+
+    app.classList.add("login-mode");
+
+    window.addEventListener("popstate", handleRoute);
+
     try {
-        // Memuat komponen sidebar dan header
-        await loadComponent("sidebar-container", "components/sidebar.html");
-        await loadComponent("header-container", "components/header.html");
+        currentPatient = await getCurrentPatient();
 
-        // Memeriksa status autentikasi Medical Staff
-        await checkAuthentication();
+        const path = normalizePath(window.location.pathname);
 
-        // Mengatur navigasi sidebar
-        document.querySelectorAll(".nav button").forEach(button => {
-            button.addEventListener("click", () => {
-                console.log("Sidebar clicked:", button.dataset.page);
+        if (currentPatient) {
+            if (authRoutes.includes(path) || !routes[path]) {
+                history.replaceState({}, "", "/dashboard");
+                await showApplication("/dashboard");
+            } else {
+                await showApplication(path);
+            }
+        } else {
+            const authPath = path === "/register"
+                ? "/register"
+                : "/login";
 
-                navigateTo(button.dataset.page);
-            });
-        });
+            history.replaceState({}, "", authPath);
 
-        // Mengatur navigasi dari tombol di dalam halaman
-        document.getElementById("page-container")
-            .addEventListener("click", event => {
-
-                const button = event.target.closest("[data-navigate]");
-
-                if (button) {
-                    navigateTo(button.dataset.navigate);
-                }
-            });
-
-        // Mengatur tombol logout
-        document.getElementById("logout-button")
-            .addEventListener("click", logoutStaff);
+            await showLoginPage(
+                authPath === "/register" ? "register" : "login"
+            );
+        }
 
     } catch (error) {
-        console.error("Application error:", error);
+        console.error("Application initialization error:", error);
+        await showLoginPage("login");
+
+    } finally {
+        app.classList.remove("auth-check");
     }
-});
+}
+
+// 3. AUTHENTICATION CHECK
+
+async function getCurrentPatient() {
+    try {
+        const response = await fetch("/api/patient-auth/me", {
+            credentials: "same-origin"
+        });
+
+        if (!response.ok) {
+            return null;
+        }
+
+        const data = await response.json();
+
+        return data.patient?.id ? data.patient : null;
+
+    } catch (error) {
+        console.error("Authentication error:", error);
+        return null;
+    }
+}
+
+// 4. ROUTING
+
+async function navigate(path, replace = false) {
+    if (replace) {
+        history.replaceState({}, "", path);
+    } else {
+        history.pushState({}, "", path);
+    }
+
+    await handleRoute();
+}
 
 
-/*
- * Memuat komponen HTML
- */
+async function handleRoute() {
+    if (isNavigating) return;
+
+    isNavigating = true;
+
+    try {
+        const path = normalizePath(window.location.pathname);
+
+        if (currentPatient) {
+
+            if (!routes[path]) {
+                history.replaceState({}, "", "/dashboard");
+                await showApplication("/dashboard");
+            } else {
+                await showApplication(path);
+            }
+
+        } else {
+
+            if (path !== "/login" && path !== "/register") {
+                history.replaceState({}, "", "/login");
+            }
+
+            const mode = path === "/register"
+                ? "register"
+                : "login";
+
+            await showLoginPage(mode);
+        }
+
+    } catch (error) {
+        console.error("Route error:", error);
+
+    } finally {
+        isNavigating = false;
+    }
+}
+
+// 5. AUTHENTICATION PAGE
+
+async function showLoginPage(mode = "login") {
+    const app = document.querySelector(".app");
+
+    app.classList.add("login-mode");
+
+    // Reset application state.
+    // Important when logging out and logging in again.
+    loadedComponents = false;
+    currentPage = null;
+
+    // Remove old sidebar and header.
+    document.getElementById("sidebar-container").innerHTML = "";
+    document.getElementById("header-container").innerHTML = "";
+
+    // Load authentication page.
+    await loadPage("login", "Authentication");
+
+    const loginSection = document.getElementById("login-section");
+    const registerSection = document.getElementById("register-section");
+
+    if (loginSection && registerSection) {
+        loginSection.hidden = mode !== "login";
+        registerSection.hidden = mode !== "register";
+    }
+}
+
+// 6. PATIENT APPLICATION
+
+async function showApplication(path) {
+    const app = document.querySelector(".app");
+    const route = routes[path];
+
+    if (!route) return;
+
+    // Keep the application hidden while loading.
+    app.classList.add("login-mode");
+
+    // Load sidebar and header.
+    if (!loadedComponents) {
+
+        await loadComponent(
+            "sidebar-container",
+            "components/sidebar.html"
+        );
+
+        await loadComponent(
+            "header-container",
+            "components/header.html"
+        );
+
+        loadedComponents = true;
+
+        setupNavigation();
+        setupLogout();
+    }
+
+    // Load page only when route changes.
+    if (currentPage !== route.file) {
+
+        await loadPage(
+            route.file,
+            route.title,
+            route.css
+        );
+
+        currentPage = route.file;
+    }
+
+    // Update active sidebar menu.
+    updateActiveNavigation(path);
+
+    // Reveal application after loading.
+    app.classList.remove("login-mode");
+}
+
+// 7. LOAD COMPONENTS
+
 async function loadComponent(containerId, filePath) {
     const response = await fetch(filePath);
 
     if (!response.ok) {
-        throw new Error(`Gagal memuat ${filePath}`);
+        throw new Error(`Failed to load ${filePath}`);
     }
 
     document.getElementById(containerId).innerHTML =
         await response.text();
 }
 
+// 8. LOAD PAGE
 
-/*
- * Memeriksa session Medical Staff melalui backend
- */
-async function checkAuthentication() {
+async function loadPage(
+    fileName,
+    title = "Authentication",
+    cssName = fileName
+) {
+    const response = await fetch(`pages/${fileName}.html`);
+
+    if (!response.ok) {
+        throw new Error(`Page ${fileName} not found`);
+    }
+
+    document.getElementById("page-container").innerHTML =
+        await response.text();
+
+    // Load page-specific CSS and JavaScript.
+    await loadPageCSS(cssName);
+    await loadPageScript(fileName);
+
+    // Update breadcrumb.
+    const breadcrumb = document.getElementById("breadcrumb");
+
+    if (breadcrumb) {
+        breadcrumb.textContent = `Medilink Rescue / ${title}`;
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// 9. PAGE-SPECIFIC JAVASCRIPT
+
+async function loadPageScript(pageName) {
+    const scripts = {
+        login: "assets/js/pages/login.js",
+        "medical-information": "assets/js/pages/medical-information.js"
+    };
+
+    const oldScript = document.getElementById("page-script");
+
+    if (oldScript) {
+        oldScript.remove();
+    }
+
+    if (!scripts[pageName]) return;
+
+    const script = document.createElement("script");
+
+    script.id = "page-script";
+    script.src = scripts[pageName];
+
+    document.body.appendChild(script);
+
+    await new Promise((resolve, reject) => {
+        script.onload = resolve;
+        script.onerror = () => reject(
+            new Error(`Failed to load ${script.src}`)
+        );
+    });
+}
+
+// 10. NAVIGATION
+
+
+function setupNavigation() {
+    const routeMap = {
+        home: "/dashboard",
+        "personal-information": "/personal-information",
+        "medical-information": "/medical-information",
+        "emergency-contacts": "/emergency-contacts",
+        "privacy-consent": "/privacy-consent",
+        "my-qr": "/my-qr",
+        "account-settings": "/account-settings"
+    };
+
+    document.querySelectorAll(".nav button").forEach(button => {
+        button.onclick = () => {
+            const path = routeMap[button.dataset.page];
+
+            if (path) {
+                navigate(path);
+            }
+        };
+    });
+}
+
+
+// Update active sidebar menu
+function updateActiveNavigation(path) {
+    document.querySelectorAll(".nav button").forEach(button => {
+        const targetPath = {
+            home: "/dashboard",
+            "personal-information": "/personal-information",
+            "medical-information": "/medical-information",
+            "emergency-contacts": "/emergency-contacts",
+            "privacy-consent": "/privacy-consent",
+            "my-qr": "/my-qr",
+            "account-settings": "/account-settings"
+        }[button.dataset.page];
+
+        button.classList.toggle("active", targetPath === path);
+    });
+}
+
+
+// 11. LOGOUT BUTTON
+
+function setupLogout() {
+    const button = document.getElementById("logout-button");
+
+    if (button) {
+        button.onclick = logoutPatient;
+    }
+}
+
+// 12. CSRF TOKEN
+
+async function getCSRFToken() {
+    const response = await fetch("/api/csrf-token", {
+        credentials: "same-origin",
+        cache: "no-store"
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to get CSRF token.");
+    }
+
+    const data = await response.json();
+
+    return data.csrf_token;
+}
+
+// 13. PATIENT LOGIN
+
+async function loginPatient(identifier, password) {
     try {
-        const response = await fetch("/api/auth/me", {
-            method: "GET",
-            credentials: "same-origin"
-        });
+        const csrfToken = await getCSRFToken();
 
-        // Jika session tidak tersedia, tampilkan halaman login
-        if (!response.ok) {
-            showLoginPage();
-            return;
-        }
-
-        const data = await response.json();
-
-        if (data.authenticated) {
-            // Menampilkan aplikasi jika sudah login
-            showApplication(data.username);
-        } else {
-            showLoginPage();
-        }
-
-    } catch (error) {
-        console.error("Authentication error:", error);
-        showLoginPage();
-    }
-}
-
-
-/*
- * Menampilkan halaman login
- */
-function showLoginPage() {
-    // Sembunyikan komponen aplikasi utama
-    document.querySelector(".app").classList.add("login-mode");
-
-    // Memuat halaman login
-    loadPage("login");
-}
-
-
-/*
- * Menampilkan aplikasi setelah login
- */
-function showApplication(username) {
-    // Menampilkan sidebar dan header
-    document.querySelector(".app").classList.remove("login-mode");
-
-    // Menampilkan username Medical Staff pada header
-    const usernameElement = document.getElementById("staff-username");
-    const avatarElement = document.getElementById("staff-avatar");
-
-    if (usernameElement) {
-        usernameElement.textContent = username;
-    }
-
-    if (avatarElement) {
-        avatarElement.textContent = username.charAt(0).toUpperCase();
-    }
-
-    // Menampilkan Dashboard
-    loadPage("home");
-
-    console.log(`Medical Staff login: ${username}`);
-}
-
-
-/*
- * Memproses login Medical Staff
- */
-async function loginStaff(username, password) {
-    try {
-        const response = await fetch("/api/auth/login", {
+        const response = await fetch("/api/patient-auth/login", {
             method: "POST",
+
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "X-CSRFToken": csrfToken
             },
+
             credentials: "same-origin",
+
             body: JSON.stringify({
-                username: username,
-                password: password
+                identifier,
+                password
             })
         });
 
@@ -155,16 +426,29 @@ async function loginStaff(username, password) {
         if (!response.ok) {
             return {
                 success: false,
-                message: data.error || "Login gagal."
+                message: data.error || "Login failed."
             };
         }
 
-        // Memuat aplikasi setelah login berhasil
-        showApplication(data.username);
+        // Verify patient session.
+        currentPatient = await getCurrentPatient();
+
+        if (!currentPatient) {
+            return {
+                success: false,
+                message: "Unable to verify patient session."
+            };
+        }
+
+        // Reset page state.
+        currentPage = null;
+
+        // Navigate to dashboard.
+        await navigate("/dashboard", true);
 
         return {
             success: true,
-            message: data.message
+            message: "Login successful."
         };
 
     } catch (error) {
@@ -172,126 +456,92 @@ async function loginStaff(username, password) {
 
         return {
             success: false,
-            message: "Tidak dapat terhubung ke server."
+            message: "Unable to connect to server."
         };
     }
 }
 
+// 14. PATIENT LOGOUT
 
-/*
- * Memproses logout Medical Staff
- */
-async function logoutStaff() {
+async function logoutPatient() {
+    const button = document.getElementById("logout-button");
+
+    if (button) {
+        button.disabled = true;
+    }
+
     try {
-        const response = await fetch("/api/auth/logout", {
+        const csrfToken = await getCSRFToken();
+
+        const response = await fetch("/api/patient-auth/logout", {
             method: "POST",
+
+            headers: {
+                "X-CSRFToken": csrfToken
+            },
+
             credentials: "same-origin"
         });
 
         if (!response.ok) {
-            throw new Error("Logout gagal.");
+            throw new Error("Logout failed.");
         }
 
-        // Mengarahkan kembali ke halaman login
-        showLoginPage();
+        // Clear patient state.
+        currentPatient = null;
+
+        // Reset application state.
+        currentPage = null;
+        loadedComponents = false;
+
+        // Change URL.
+        history.replaceState({}, "", "/login");
+
+        // Display login page.
+        await showLoginPage("login");
 
     } catch (error) {
         console.error("Logout error:", error);
-        alert("Terjadi kesalahan saat logout.");
+
+        alert("An error occurred while logging out.");
+
+        if (button) {
+            button.disabled = false;
+        }
     }
 }
 
+// 15. PAGE-SPECIFIC CSS
 
-// Mengatur navigasi halaman
-function navigateTo(pageName) {
-
-    // Mencegah pengguna membuka halaman login melalui navigasi biasa
-    if (pageName === "login") {
-        return;
-    }
-
-    // Hanya halaman yang terdaftar yang boleh dimuat
-    if (!pageNames[pageName]) {
-        return;
-    }
-
-    loadPage(pageName);
-}
-
-
-/*
- * Memuat halaman aplikasi
- */
-async function loadPage(pageName) {
-    const response = await fetch(`pages/${pageName}.html`);
-
-    if (!response.ok) {
-        throw new Error(`Halaman ${pageName} tidak ditemukan`);
-    }
-
-    document.getElementById("page-container").innerHTML =
-        await response.text();
-
-    // Memuat JavaScript khusus halaman
-    await loadPageScript(pageName);
-
-    // Memperbarui breadcrumb
-    const breadcrumb = document.getElementById("breadcrumb");
-
-    if (breadcrumb) {
-        breadcrumb.textContent =
-            `Medilink Rescue / ${pageNames[pageName] || "Login"}`;
-    }
-
-    // Memperbarui navigasi aktif
-    document.querySelectorAll(".nav button").forEach(button => {
-        const isActive = button.dataset.page === pageName;
-
-        button.classList.toggle("active", isActive);
-    });
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-
-/*
- * Memuat JavaScript sesuai halaman
- */
-async function loadPageScript(pageName) {
-    // Daftar JavaScript khusus setiap halaman.
-    const scripts = {
-        patient: "pages/patient.js",
-        "patient-create": "pages/patient-create.js",
-        "patient-detail": "pages/patient-detail.js",
-        staff: "pages/staff.js",
-        emergency: "pages/emergency.js",
-        login: "pages/login.js"
+async function loadPageCSS(cssName) {
+    const styles = {
+        login: "assets/css/pages/login.css",
+        dashboard: "assets/css/pages/dashboard.css",
+        "personal-information": "assets/css/pages/personal-information.css",
+        "medical-information": "assets/css/pages/medical-information.css"
     };
 
-    // Menghapus script halaman sebelumnya
-    const oldScript = document.getElementById("page-script");
+    const oldStyle = document.getElementById("page-style");
 
-    if (oldScript) {
-        oldScript.remove();
+    if (oldStyle) {
+        oldStyle.remove();
     }
 
-    if (!scripts[pageName]) {
+    if (!styles[cssName]) {
         return;
     }
 
-    // Memuat script halaman baru
-    const script = document.createElement("script");
+    const link = document.createElement("link");
+    link.id = "page-style";
+    link.rel = "stylesheet";
+    link.href = styles[cssName];
 
-    script.id = "page-script";
-    script.src = `assets/js/${scripts[pageName]}`;
+    document.head.appendChild(link);
 
-    document.body.appendChild(script);
-
-    // Menunggu script selesai dimuat
     await new Promise((resolve, reject) => {
-        script.onload = resolve;
-        script.onerror = () => reject(
-            new Error(`Gagal memuat ${script.src}`)
+        link.onload = resolve;
+        link.onerror = () => reject(
+            new Error(`Failed to load CSS: ${link.href}`)
         );
     });
 }
