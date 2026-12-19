@@ -5,9 +5,15 @@ from sqlalchemy import text
 from flask_wtf.csrf import generate_csrf, CSRFError
 
 from backend.config import Config
-from backend.extensions import db, csrf, limiter
+from backend.extensions import db, csrf, limiter, migrate
 from backend.routes.patient_auth_routes import patient_auth_bp
 from backend.routes.patient_profile_routes import patient_profile_bp
+from backend.routes.patient_qr_routes import patient_qr_bp
+
+from backend.routes.patient_medical_information_routes import (
+    patient_medical_information_bp
+)
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = BASE_DIR / "frontend"
@@ -25,6 +31,7 @@ def create_app():
 
     # Initialize extensions
     db.init_app(app)
+    migrate.init_app(app, db)
     csrf.init_app(app)
     limiter.init_app(app)
 
@@ -40,6 +47,8 @@ def create_app():
     # Register API blueprints
     app.register_blueprint(patient_auth_bp)
     app.register_blueprint(patient_profile_bp)
+    app.register_blueprint(patient_qr_bp)
+    app.register_blueprint(patient_medical_information_bp)
 
     # Public authentication pages
     @app.route("/")

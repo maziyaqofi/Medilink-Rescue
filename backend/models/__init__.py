@@ -1,3 +1,4 @@
+import hashlib
 from datetime import datetime, timezone
 
 from argon2 import PasswordHasher, Type
@@ -138,3 +139,116 @@ class PatientProfile(db.Model):
 
     def __repr__(self):
         return f"<PatientProfile patient_id={self.patient_id}>"
+
+
+class PatientQRCode(db.Model):
+    """QR Code unik untuk Emergency Access pasien."""
+
+    __tablename__ = "patient_qr_codes"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    patient_id = db.Column(
+        db.Integer,
+        db.ForeignKey("patients.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True
+    )
+
+    token_hash = db.Column(
+        db.String(64),
+        unique=True,
+        nullable=False,
+        index=True
+    )
+
+    is_active = db.Column(
+        db.Boolean,
+        nullable=False,
+        default=True
+    )
+
+    created_at = db.Column(
+        db.DateTime(timezone=True),
+        nullable=False,
+        default=lambda: datetime.now(timezone.utc)
+    )
+
+    revoked_at = db.Column(
+        db.DateTime(timezone=True),
+        nullable=True
+    )
+
+    patient = db.relationship(
+        "Patient",
+        backref=db.backref(
+            "qr_codes",
+            cascade="all, delete-orphan"
+        )
+    )
+
+    @staticmethod
+    def hash_token(token):
+        """Menghasilkan SHA-256 hash dari token QR."""
+        return hashlib.sha256(
+            token.encode("utf-8")
+        ).hexdigest()
+
+    def __repr__(self):
+        return f"<PatientQRCode patient_id={self.patient_id}>"
+
+
+class PatientMedicalInformation(db.Model):
+    """Data medis pasien yang disimpan dalam bentuk terenkripsi."""
+
+    __tablename__ = "patient_medical_information"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    patient_id = db.Column(
+        db.Integer,
+        db.ForeignKey("patients.id", ondelete="CASCADE"),
+        unique=True,
+        nullable=False,
+        index=True
+    )
+
+    encrypted_medical_data = db.Column(
+        db.Text,
+        nullable=False
+    )
+
+    encrypted_aes_key = db.Column(
+        db.Text,
+        nullable=False
+    )
+
+    nonce = db.Column(
+        db.String(100),
+        nullable=False
+    )
+
+    created_at = db.Column(
+        db.DateTime(timezone=True),
+        nullable=False,
+        default=lambda: datetime.now(timezone.utc)
+    )
+
+    updated_at = db.Column(
+        db.DateTime(timezone=True),
+        nullable=False,
+        default=lambda: datetime.now(timezone.utc),
+        onupdate=lambda: datetime.now(timezone.utc)
+    )
+
+    patient = db.relationship(
+        "Patient",
+        backref=db.backref(
+            "medical_information",
+            uselist=False,
+            cascade="all, delete-orphan"
+        )
+    )
+
+    def __repr__(self):
+        return f"<PatientMedicalInformation patient_id={self.patient_id}>"

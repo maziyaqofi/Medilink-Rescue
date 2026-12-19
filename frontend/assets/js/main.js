@@ -123,6 +123,23 @@ async function getCurrentPatient() {
     }
 }
 
+// Menampilkan profil user
+
+function updateHeaderUser() {
+    const avatar = document.getElementById("user-avatar");
+    const username = document.getElementById("user-name");
+
+    if (!avatar || !username || !currentPatient) {
+        return;
+    }
+
+    const name = currentPatient.username || "User";
+
+    username.textContent = name;
+    avatar.textContent = name.charAt(0).toUpperCase();
+}
+
+
 // 4. ROUTING
 
 async function navigate(path, replace = false) {
@@ -230,7 +247,10 @@ async function showApplication(path) {
 
         setupNavigation();
         setupLogout();
+        updateHeaderUser();
     }
+
+    updateHeaderUser();
 
     // Load page only when route changes.
     if (currentPage !== route.file) {
@@ -302,7 +322,12 @@ async function loadPage(
 async function loadPageScript(pageName) {
     const scripts = {
         login: "assets/js/pages/login.js",
-        "medical-information": "assets/js/pages/medical-information.js"
+        "personal-information": "assets/js/pages/personal-information.js",
+        "medical-information": "assets/js/pages/medical-information.js",
+        "emergency-contacts": "assets/js/pages/emergency-contacts.js",
+        "privacy-consent": "assets/js/pages/privacy-consent.js",
+        "my-qr": "assets/js/pages/my-qr.js",
+        "account-settings": "assets/js/pages/account-settings.js"
     };
 
     const oldScript = document.getElementById("page-script");
@@ -518,7 +543,11 @@ async function loadPageCSS(cssName) {
         login: "assets/css/pages/login.css",
         dashboard: "assets/css/pages/dashboard.css",
         "personal-information": "assets/css/pages/personal-information.css",
-        "medical-information": "assets/css/pages/medical-information.css"
+        "medical-information": "assets/css/pages/medical-information.css",
+        "emergency-contacts": "assets/css/pages/emergency-contacts.css",
+        "privacy-consent": "assets/css/pages/privacy-consent.css",
+        "my-qr": "assets/css/pages/my-qr.css",
+        "account-settings": "assets/css/pages/account-settings.css"
     };
 
     const oldStyle = document.getElementById("page-style");

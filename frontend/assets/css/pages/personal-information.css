@@ -1,19 +1,26 @@
 /* 1. PAGE HEADER */
 
+#personal-information {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
 #personal-information .section-head {
-    margin-bottom: 24px;
+    margin: 0 0 28px;
 }
 
 #personal-information .section-head h2 {
-    margin-bottom: 6px;
-    font-size: 21px;
-    font-weight: 750;
-    color: var(--navy);
+    margin-bottom: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #173654;
 }
 
 #personal-information .section-head p {
     margin: 0;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--muted);
 }
 

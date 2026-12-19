@@ -1,0 +1,271 @@
+#emergency-contacts {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+#emergency-contacts .page-intro {
+    margin-bottom: 28px;
+}
+
+#emergency-contacts .page-intro h2 {
+    margin-bottom: 8px;
+}
+
+#emergency-contacts .page-intro p {
+    color: var(--text-secondary, #64748b);
+    font-size: 14px;
+}
+
+/* ========================================
+   EMERGENCY CARDS
+======================================== */
+
+#emergency-contacts .emergency-card {
+    margin-bottom: 20px;
+    padding: 24px;
+    border-radius: 14px;
+}
+
+#emergency-contacts .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+#emergency-contacts .card-header h3 {
+    margin: 0 0 7px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-primary, #1e293b);
+}
+
+#emergency-contacts .card-header p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-secondary, #64748b);
+}
+
+#emergency-contacts .emergency-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #eff6ff;
+    font-size: 19px;
+}
+
+/* ========================================
+   CONTACT LIST
+======================================== */
+
+#emergency-contacts .contacts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#emergency-contacts .contacts-empty {
+    padding: 30px 20px;
+    text-align: center;
+    border: 1px dashed #dbe3ec;
+    border-radius: 10px;
+    background: #fafcff;
+}
+
+#emergency-contacts .empty-icon {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 28px;
+}
+
+#emergency-contacts .contacts-empty h4 {
+    margin: 0 0 7px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#emergency-contacts .contacts-empty p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ========================================
+   ADD CONTACT BUTTON
+======================================== */
+
+#emergency-contacts .btn-add-contact {
+    margin-top: 16px;
+    padding: 10px 16px;
+    border: 1px solid #397889;
+    border-radius: 8px;
+    background: transparent;
+    color: #397889;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#emergency-contacts .btn-add-contact:hover {
+    background: #eff7f9;
+}
+
+/* ========================================
+   PRIMARY CONTACT
+======================================== */
+
+#emergency-contacts .primary-contact-display {
+    padding: 18px;
+    border: 1px dashed #dbe3ec;
+    border-radius: 10px;
+    background: #fafcff;
+}
+
+#emergency-contacts .primary-empty {
+    color: #94a3b8;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* ========================================
+   EMERGENCY INFORMATION
+======================================== */
+
+#emergency-contacts .emergency-info-list {
+    margin: 0;
+    padding-left: 21px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+#emergency-contacts .emergency-info-list li {
+    padding-left: 5px;
+    margin-bottom: 5px;
+}
+
+/* ========================================
+   PRIVACY NOTICE
+======================================== */
+
+#emergency-contacts .emergency-privacy-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 24px;
+    padding: 18px 20px;
+    border: 1px solid #d9e9ed;
+    border-radius: 12px;
+    background: #f3f9fa;
+}
+
+#emergency-contacts .privacy-icon {
+    flex-shrink: 0;
+    font-size: 22px;
+}
+
+#emergency-contacts .emergency-privacy-notice h4 {
+    margin: 0 0 6px;
+    color: #285d6a;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#emergency-contacts .emergency-privacy-notice p {
+    margin: 0;
+    color: #58747c;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+    #emergency-contacts .emergency-card {
+        padding: 18px;
+    }
+
+    #emergency-contacts .emergency-privacy-notice {
+        padding: 16px;
+    }
+
+    #emergency-contacts .btn-add-contact {
+        width: 100%;
+    }
+}
+
+
+
+.contact-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.contact-details h4 {
+    margin: 0 0 8px;
+}
+
+.contact-details p {
+    margin: 4px 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.contact-actions button {
+    padding: 8px 12px;
+    border: 1px solid #dbe3e8;
+    border-radius: 7px;
+    background: white;
+    cursor: pointer;
+}
+
+.primary-badge {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: #e0f2f1;
+    color: #16766e;
+    font-size: 12px;
+}
+
+.primary-contact {
+    padding: 16px;
+    border-radius: 10px;
+    background: #f0fdfa;
+}
+
+.primary-contact h4 {
+    margin-top: 0;
+}
+
+@media (max-width: 768px) {
+    .contact-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

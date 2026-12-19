@@ -1,0 +1,138 @@
+<section class="page active" id="privacy-consent">
+
+    <div class="page-intro">
+        <h2>Privacy & Consent</h2>
+        <p>Manage how your personal and medical information can be accessed and shared.</p>
+    </div>
+
+    <!-- Privacy Overview -->
+    <div class="card privacy-card">
+        <div class="card-header">
+            <div>
+                <h3>Privacy Overview</h3>
+                <p>You are in control of your personal information.</p>
+            </div>
+            <span class="privacy-icon">🔒</span>
+        </div>
+
+        <div class="privacy-overview">
+            <div class="privacy-status">
+                <span class="status-indicator"></span>
+                <div>
+                    <strong>Your information is protected</strong>
+                    <p>Your private medical records are not publicly accessible through your QR Code.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Public Information -->
+    <div class="card privacy-card">
+        <div class="card-header">
+            <div>
+                <h3>Public Emergency Information</h3>
+                <p>Choose which information can be displayed when someone scans your Emergency QR Code.</p>
+            </div>
+            <span class="privacy-icon">👁️</span>
+        </div>
+
+        <div class="consent-list">
+
+            <div class="consent-item">
+                <div>
+                    <h4>Full Name</h4>
+                    <p>Allow your name to appear on the emergency page.</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="consent-name">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="consent-item">
+                <div>
+                    <h4>Age</h4>
+                    <p>Allow your calculated age to be displayed.</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="consent-age">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="consent-item">
+                <div>
+                    <h4>Blood Type</h4>
+                    <p>Allow your blood type to appear on the emergency page.</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="consent-blood">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="consent-item">
+                <div>
+                    <h4>Allergies</h4>
+                    <p>Allow emergency viewers to see your recorded allergies.</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="consent-allergies">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="consent-item">
+                <div>
+                    <h4>Medical Conditions</h4>
+                    <p>Allow selected medical conditions to be displayed.</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="consent-conditions">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="consent-item">
+                <div>
+                    <h4>Emergency Contacts</h4>
+                    <p>Allow emergency contact information to be displayed.</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="consent-contacts">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Medical Access -->
+    <div class="card privacy-card">
+        <div class="card-header">
+            <div>
+                <h3>Medical Information Access</h3>
+                <p>Control access to your private medical records.</p>
+            </div>
+            <span class="privacy-icon">🛡️</span>
+        </div>
+
+        <div class="access-notice">
+            <strong>Emergency Access Protection</strong>
+            <p>
+                Scanning your QR Code does not automatically grant access
+                to your private medical records. Access requires a separate
+                authorization process.
+            </p>
+        </div>
+    </div>
+
+    <!-- Save -->
+    <div class="privacy-save">
+        <p id="consent-message">Your consent preferences have not been saved yet.</p>
+        <button type="button" class="btn-save-consent" id="save-consent">
+            Save Preferences
+        </button>
+    </div>
+
+</section>

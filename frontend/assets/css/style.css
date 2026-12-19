@@ -447,3 +447,114 @@ h3 {
         display: none;
     }
 }
+
+
+/* =========================================
+   HEADER - PATIENT PORTAL
+========================================= */
+
+.topbar {
+    height: 72px;
+    padding: 0 32px;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.crumb {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.notification-button {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--navy);
+    font-size: 20px;
+    transition: background 0.2s;
+}
+
+.notification-button:hover {
+    background: var(--pale);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--pale);
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* =========================================
+   SIDEBAR LOGOUT
+========================================= */
+
+.sidebar-logout {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #fca5a5;
+    text-align: left;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.sidebar-logout span {
+    width: 20px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.sidebar-logout:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+/* Responsive header */
+
+@media (max-width: 540px) {
+    .topbar {
+        height: 60px;
+        padding: 0 17px;
+    }
+
+    .header-actions {
+        gap: 12px;
+    }
+
+    .user-info {
+        gap: 7px;
+    }
+}

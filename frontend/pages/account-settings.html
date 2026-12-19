@@ -1,0 +1,153 @@
+<section class="page active" id="account-settings">
+
+    <div class="page-intro">
+        <h2>Account Settings</h2>
+        <p>Manage your account information and security preferences.</p>
+    </div>
+
+    <!-- Account Information -->
+    <div class="card settings-card">
+
+        <div class="settings-heading">
+            <div>
+                <h3>Account Information</h3>
+                <p>View your registered account details.</p>
+            </div>
+            <span class="settings-icon">👤</span>
+        </div>
+
+        <div class="settings-field">
+            <label>Email Address</label>
+            <strong id="account-email">Loading...</strong>
+        </div>
+
+        <div class="settings-field">
+            <label>Username</label>
+            <strong id="account-username">Loading...</strong>
+        </div>
+
+        <div class="settings-field">
+            <label>Patient ID</label>
+            <strong id="account-patient-id">Loading...</strong>
+        </div>
+
+    </div>
+
+    <!-- Change Password -->
+    <div class="card settings-card">
+
+        <div class="settings-heading">
+            <div>
+                <h3>Change Password</h3>
+                <p>Update your password to keep your account secure.</p>
+            </div>
+            <span class="settings-icon">🔒</span>
+        </div>
+
+        <form id="change-password-form">
+
+            <div class="settings-form-group">
+                <label for="current-password">Current Password</label>
+                <input
+                    type="password"
+                    id="current-password"
+                    placeholder="Enter your current password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <div class="settings-form-group">
+                <label for="new-password">New Password</label>
+                <input
+                    type="password"
+                    id="new-password"
+                    placeholder="Enter your new password"
+                    autocomplete="new-password"
+                    minlength="12"
+                    required
+                >
+            </div>
+
+            <div class="settings-form-group">
+                <label for="confirm-password">Confirm New Password</label>
+                <input
+                    type="password"
+                    id="confirm-password"
+                    placeholder="Confirm your new password"
+                    autocomplete="new-password"
+                    minlength="12"
+                    required
+                >
+            </div>
+
+            <p class="settings-hint">
+                Use at least 12 characters for your new password.
+            </p>
+
+            <button type="submit" id="change-password-button">
+                Update Password
+            </button>
+
+            <p id="password-message" role="status"></p>
+
+        </form>
+
+    </div>
+
+    <!-- Security & Sessions -->
+    <div class="card settings-card">
+
+        <div class="settings-heading">
+            <div>
+                <h3>Security & Sessions</h3>
+                <p>Information about your account security.</p>
+            </div>
+            <span class="settings-icon">🛡️</span>
+        </div>
+
+        <div class="settings-info-row">
+            <div>
+                <strong>Password Protection</strong>
+                <p>Your password is securely hashed.</p>
+            </div>
+            <span class="settings-status">Protected</span>
+        </div>
+
+        <div class="settings-info-row">
+            <div>
+                <strong>Session Security</strong>
+                <p>Your session uses secure server-side authentication.</p>
+            </div>
+            <span class="settings-status">Enabled</span>
+        </div>
+
+    </div>
+
+    <!-- Delete Account -->
+    <div class="card settings-card danger-card">
+
+        <div class="settings-heading">
+            <div>
+                <h3>Delete Account</h3>
+                <p>Permanently remove your account and associated data.</p>
+            </div>
+            <span class="settings-icon">⚠️</span>
+        </div>
+
+        <p class="settings-danger-text">
+            Account deletion is permanent. Make sure you understand
+            the consequences before proceeding.
+        </p>
+
+        <button
+            type="button"
+            id="delete-account-button"
+            class="btn-danger"
+        >
+            Delete My Account
+        </button>
+
+    </div>
+
+</section>

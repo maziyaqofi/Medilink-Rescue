@@ -2,10 +2,6 @@
 
     <div class="page-intro">
         <h2>Medical Information</h2>
-        <p>
-            Manage your medical records and health information
-            in one secure place.
-        </p>
     </div>
 
     <form id="medical-information-form">
@@ -17,7 +13,11 @@
                     <h3>Medical Conditions</h3>
                     <p>Record medical conditions or diagnoses.</p>
                 </div>
-                <span class="medical-icon">+</span>
+                <button type="button"
+                        class="btn-add-item"
+                        data-add-item="condition">
+                    + Add Condition
+                </button>
             </div>
 
             <div id="conditions-list" class="medical-list">
@@ -25,12 +25,6 @@
                     No medical conditions added yet.
                 </div>
             </div>
-
-            <button type="button"
-                    class="btn-add-item"
-                    data-add-item="condition">
-                + Add condition
-            </button>
         </div>
 
         <!-- 2. ALLERGIES -->
@@ -40,7 +34,11 @@
                     <h3>Allergies</h3>
                     <p>List any known allergies and reactions.</p>
                 </div>
-                <span class="medical-icon">+</span>
+                <button type="button"
+                        class="btn-add-item"
+                        data-add-item="allergy">
+                    + Add Allergy
+                </button>
             </div>
 
             <div id="allergies-list" class="medical-list">
@@ -48,12 +46,6 @@
                     No allergies added yet.
                 </div>
             </div>
-
-            <button type="button"
-                    class="btn-add-item"
-                    data-add-item="allergy">
-                + Add allergy
-            </button>
         </div>
 
         <!-- 3. MEDICATIONS -->
@@ -63,7 +55,11 @@
                     <h3>Medications</h3>
                     <p>Record medications you currently take.</p>
                 </div>
-                <span class="medical-icon">+</span>
+                <button type="button"
+                        class="btn-add-item"
+                        data-add-item="medication">
+                    + Add Medication
+                </button>
             </div>
 
             <div id="medications-list" class="medical-list">
@@ -71,12 +67,6 @@
                     No medications added yet.
                 </div>
             </div>
-
-            <button type="button"
-                    class="btn-add-item"
-                    data-add-item="medication">
-                + Add medication
-            </button>
         </div>
 
         <!-- 4. MEDICAL HISTORY -->
@@ -86,7 +76,11 @@
                     <h3>Medical History</h3>
                     <p>Record previous treatments, surgeries, or hospitalizations.</p>
                 </div>
-                <span class="medical-icon">+</span>
+                <button type="button"
+                        class="btn-add-item"
+                        data-add-item="history">
+                    + Add Medical History
+                </button>
             </div>
 
             <div id="history-list" class="medical-list">
@@ -94,12 +88,6 @@
                     No medical history added yet.
                 </div>
             </div>
-
-            <button type="button"
-                    class="btn-add-item"
-                    data-add-item="history">
-                + Add medical history
-            </button>
         </div>
 
         <!-- 5. ADDITIONAL NOTES -->
@@ -107,31 +95,16 @@
             <div class="card-header">
                 <div>
                     <h3>Additional Notes</h3>
-                    <p>Include other relevant medical information.</p>
                 </div>
             </div>
 
             <div class="form-group">
-                <label for="medical-notes">Medical Notes</label>
                 <textarea
                     id="medical-notes"
                     name="additional_notes"
                     rows="5"
                     maxlength="5000"
                     placeholder="Write any additional medical information here..."></textarea>
-            </div>
-        </div>
-
-        <!-- PRIVACY NOTICE -->
-        <div class="medical-privacy-notice">
-            <div class="privacy-icon">🔒</div>
-            <div>
-                <h4>Your Medical Information Is Private</h4>
-                <p>
-                    Your medical records are securely stored and encrypted.
-                    Information can only be shared through Emergency Access
-                    according to your consent settings.
-                </p>
             </div>
         </div>
 

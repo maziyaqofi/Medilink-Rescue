@@ -72,6 +72,10 @@
 }
 
 .nav button {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
     padding: 11px 12px;
 
     border: 0;
@@ -80,17 +84,27 @@
 
     color: #d7e5f3;
     text-align: left;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
 }
 
 .nav button:hover,
 .nav button.active {
     background: #21486e;
     color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
 }
 
 .nav button span {
-    display: inline-block;
-    width: 25px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex: 0 0 18px;
+    width: 18px;
 }
 
 /* Sidebar Note */

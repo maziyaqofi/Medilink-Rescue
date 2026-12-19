@@ -1,0 +1,111 @@
+<section class="page active" id="emergency-contacts">
+
+    <!-- PAGE INTRO -->
+    <div class="page-intro">
+        <h2>Emergency Contacts</h2>
+        <p>
+            Manage people who can be contacted when an emergency occurs.
+        </p>
+    </div>
+
+    <!-- CONTACT LIST -->
+    <div class="card emergency-card">
+
+        <div class="card-header">
+            <div>
+                <h3>Emergency Contact List</h3>
+                <p>
+                    People who can be contacted in an emergency.
+                </p>
+            </div>
+
+            <span class="emergency-icon">👥</span>
+        </div>
+
+        <div id="emergency-contacts-list" class="contacts-list">
+
+            <div class="contacts-empty">
+                <span class="empty-icon">📇</span>
+                <h4>No emergency contacts yet</h4>
+                <p>
+                    Add someone you trust to be your emergency contact.
+                </p>
+            </div>
+
+        </div>
+
+        <button
+            type="button"
+            class="btn-add-contact"
+            id="add-emergency-contact">
+            + Add Emergency Contact
+        </button>
+
+    </div>
+
+    <!-- PRIMARY CONTACT -->
+    <div class="card emergency-card">
+
+        <div class="card-header">
+            <div>
+                <h3>Primary Contact</h3>
+                <p>
+                    Your primary contact will be prioritized during emergencies.
+                </p>
+            </div>
+
+            <span class="emergency-icon">⭐</span>
+        </div>
+
+        <div id="primary-contact-display" class="primary-contact-display">
+            <div class="primary-empty">
+                No primary contact selected yet.
+            </div>
+        </div>
+
+    </div>
+
+    <!-- EMERGENCY INFORMATION -->
+    <div class="card emergency-card">
+
+        <div class="card-header">
+            <div>
+                <h3>Emergency Contact Information</h3>
+                <p>
+                    Important information about your emergency contacts.
+                </p>
+            </div>
+
+            <span class="emergency-icon">ℹ️</span>
+        </div>
+
+        <ul class="emergency-info-list">
+            <li>
+                Emergency contacts may be contacted when an emergency occurs.
+            </li>
+            <li>
+                Your primary contact is the first person prioritized for contact.
+            </li>
+            <li>
+                Emergency contacts do not automatically receive access to
+                your private medical records.
+            </li>
+        </ul>
+
+    </div>
+
+    <!-- PRIVACY NOTICE -->
+    <div class="emergency-privacy-notice">
+        <span class="privacy-icon">🔒</span>
+
+        <div>
+            <h4>Your Privacy Matters</h4>
+            <p>
+                Your emergency contact information is private.
+                Access to medical information is managed separately
+                through the Emergency Access system.
+            </p>
+        </div>
+    </div>
+
+</section>

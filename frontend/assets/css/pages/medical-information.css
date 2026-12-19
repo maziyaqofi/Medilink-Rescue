@@ -28,7 +28,7 @@
 
 #medical-information .medical-card {
     margin-bottom: 20px;
-    padding: 24px;
+    padding: 15px;
     border-radius: 14px;
 }
 
@@ -37,7 +37,7 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 16px;
-    margin-bottom: 22px;
+    margin-bottom: 12px;
 }
 
 #medical-information .card-header h3 {
@@ -91,7 +91,7 @@
 ======================================== */
 
 #medical-information .btn-add-item {
-    margin-top: 16px;
+    margin-top: 5px;
     padding: 9px 14px;
     border: 1px solid #397889;
     border-radius: 8px;
@@ -150,40 +150,6 @@
 }
 
 /* ========================================
-   PRIVACY NOTICE
-======================================== */
-
-#medical-information .medical-privacy-notice {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    margin-top: 24px;
-    padding: 18px 20px;
-    border: 1px solid #d9e9ed;
-    border-radius: 12px;
-    background: #f3f9fa;
-}
-
-#medical-information .privacy-icon {
-    font-size: 22px;
-    flex-shrink: 0;
-}
-
-#medical-information .medical-privacy-notice h4 {
-    margin: 0 0 6px;
-    color: #285d6a;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-#medical-information .medical-privacy-notice p {
-    margin: 0;
-    color: #58747c;
-    font-size: 12px;
-    line-height: 1.7;
-}
-
-/* ========================================
    SAVE ACTION
 ======================================== */
 
@@ -202,10 +168,10 @@
 
 #medical-information .btn-primary {
     padding: 12px 22px;
-    border: none;
+    border: 2px solid #397889;
     border-radius: 9px;
-    background: #397889;
-    color: #ffffff;
+    background: #08fc3d;
+    color: #000000;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;

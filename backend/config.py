@@ -28,3 +28,8 @@ class Config:
     WTF_CSRF_ENABLED = True
     WTF_CSRF_TIME_LIMIT = 3600
     WTF_CSRF_HEADERS = ["X-CSRFToken", "X-CSRF-Token"]
+
+    EMERGENCY_BASE_URL = os.getenv(
+        "EMERGENCY_BASE_URL",
+        "http://127.0.0.1:5001/emergency"
+    )
