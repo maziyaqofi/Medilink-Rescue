@@ -116,6 +116,7 @@ async function initializeMedicalInformation() {
         return element;
     }
 
+    
     // --------------------------------------------------
     // RENDER MEDICAL ITEMS
     // --------------------------------------------------
@@ -143,15 +144,47 @@ async function initializeMedicalInformation() {
 
         items.forEach((item, index) => {
             const card = createElement("div", "medical-item");
-
             const details = createElement("div", "medical-item-details");
+            const actions = createElement("div", "medical-item-actions");
+
+            // Card layout
+            card.style.cssText = `
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 20px;
+                padding: 10px 20px;
+                margin-bottom: 12px;
+                background: #ffffff;
+                border: 1px solid #e2e8f0;
+                border-radius: 10px;
+                box-sizing: border-box;
+            `;
+
+            // Information layout
+            details.style.cssText = `
+                flex: 1;
+                min-width: 0;
+            `;
 
             category.fields.forEach(field => {
                 const value = item[field.name];
 
                 if (!value) return;
 
-                const detail = createElement("p", "medical-item-detail");
+                const detail = createElement(
+                    "p",
+                    "medical-item-detail"
+                );
+
+                detail.style.cssText = `
+                    margin: 4px 0;
+                    font-size: 14px;
+                    line-height: 1.6;
+                    color: #334155;
+                    overflow-wrap: anywhere;
+                `;
+
                 const label = createElement(
                     "strong",
                     "",
@@ -164,8 +197,16 @@ async function initializeMedicalInformation() {
                 details.appendChild(detail);
             });
 
-            const actions = createElement("div", "medical-item-actions");
+            // Action buttons layout
+            actions.style.cssText = `
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                gap: 8px;
+                flex-shrink: 0;
+            `;
 
+            // Edit button
             const editButton = createElement(
                 "button",
                 "btn-edit-item",
@@ -173,10 +214,23 @@ async function initializeMedicalInformation() {
             );
 
             editButton.type = "button";
+
+            editButton.style.cssText = `
+                padding: 4px 10px;
+                border: 1px solid #397889;
+                border-radius: 7px;
+                background: #ffffff;
+                color: #397889;
+                font-size: 13px;
+                font-weight: 600;
+                cursor: pointer;
+            `;
+
             editButton.addEventListener("click", () => {
                 openItemForm(categoryName, index);
             });
 
+            // Delete button
             const deleteButton = createElement(
                 "button",
                 "btn-delete-item",
@@ -184,16 +238,30 @@ async function initializeMedicalInformation() {
             );
 
             deleteButton.type = "button";
+
+            deleteButton.style.cssText = `
+                padding: 4px 10px;
+                border: 1px solid #dc2626;
+                border-radius: 7px;
+                background: #ffffff;
+                color: #dc2626;
+                font-size: 13px;
+                font-weight: 600;
+                cursor: pointer;
+            `;
+
             deleteButton.addEventListener("click", () => {
                 deleteItem(categoryName, index);
             });
 
+            // Append elements
             actions.append(editButton, deleteButton);
             card.append(details, actions);
 
             container.appendChild(card);
         });
     }
+
 
     function renderAllItems() {
         Object.keys(categories).forEach(renderItems);
@@ -372,7 +440,10 @@ async function initializeMedicalInformation() {
 
         actions.append(cancelButton, submitButton);
 
-        modal.append(modalTitle, itemForm, actions);
+        // Place action buttons inside the form
+        itemForm.appendChild(actions);
+
+        modal.append(modalTitle, itemForm);
         overlay.appendChild(modal);
 
         document.body.appendChild(overlay);
